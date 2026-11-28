@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To-do Google Sheets : tableaux croisés dynamiques</title>
+<style>
+  :root { --bg: #FBFBF8; --fg: #14213D; --muted: #4A5568; --rule: #D9DEE3; --accent: #0F766E; --card: #FFFFFF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "IBM Plex Sans", Arial, sans-serif; font-size: 16px; line-height: 1.5; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  .intro { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 28px 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-bottom: 1px solid var(--rule); }
+  label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 2px; cursor: pointer; }
+  input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); }
+  .step { min-width: 0; }
+  .step strong { display: block; font-weight: 600; }
+  .why { display: block; color: #1F2937; font-size: 15px; margin-top: 4px; }
+  .ctrl { color: #065F46; background: #D1FAE5; border-radius: 4px; padding: 0 5px; font-weight: 600; }
+  h2:nth-of-type(odd) { color: #0F766E; }
+  h2:nth-of-type(even) { color: #B45309; }
+  .step strong { color: #14213D; font-size: 17px; }
+  input[type="checkbox"] { width: 22px; height: 22px; }
+  li:hover { background: #F3F7F6; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.95em; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--card); margin: 12px 0; }
+  th, td { border: 1px solid var(--rule); padding: 6px 10px; text-align: left; }
+  th { background: #EEF3F2; }
+  .tip { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 12px 0 4px; color: var(--muted); font-size: 15px; }
+  @media print { body { padding: 0; } h2 { break-after: avoid; } li { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>To-do Google Sheets : tableaux croisés dynamiques</h1>
+  <p class="intro">Séance du lundi 30/11. Faites chaque étape dans l'ordre et cochez-la quand elle fonctionne.</p>
+
+  <h2>1. Vérifier la source</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Contrôler le tableau des charges</strong><span class="why">Sélectionnez B2:D8 (Charge, Montant mensuel, Niveau) : chaque colonne a un titre, il n'y a pas de ligne vide ni de total dans les données. La colonne du coût annuel n'a pas de titre : ne la prenez pas dans la sélection.</span></span></label></li>
+  </ul>
+
+  <h2>2. Créer le tableau croisé</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Insérer le tableau croisé dynamique</strong><span class="why">Sélectionnez B2:D8, puis Insertion &gt; Tableau croisé dynamique. Choisissez Nouvelle feuille, puis Créer. <strong class="ctrl">Contrôle :</strong> un nouvel onglet s'ouvre avec un panneau « Éditeur de tableau croisé dynamique » à droite.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Mettre le niveau en lignes</strong><span class="why">Dans le panneau, ajoutez « Niveau » à Lignes. <strong class="ctrl">Contrôle :</strong> Élevée et Normale apparaissent dans le tableau.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Ajouter le montant en valeurs</strong><span class="why">Ajoutez « Montant mensuel » à Valeurs, avec le calcul Somme. <strong class="ctrl">Contrôle :</strong> Élevée 4 600,00 €, Normale 800,00 €, Total général 5 400,00 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Changer le calcul en moyenne</strong><span class="why">Dans Valeurs, cliquez sur « Montant mensuel » puis choisissez Moyenne (ou modifiez le calcul dans le menu de la valeur). <strong class="ctrl">Contrôle :</strong> Élevée 2 300,00 €, Normale 200,00 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Revenir sur la somme</strong><span class="why">Remettez le calcul sur Somme. <strong class="ctrl">Contrôle :</strong> le total général est de nouveau 5 400,00 €.</span></span></label></li>
+  </ul>
+
+  <h2>3. Lignes, colonnes et filtre</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Ajouter les charges en lignes</strong><span class="why">Dans Lignes, ajoutez « Charge » sous « Niveau ». <strong class="ctrl">Contrôle :</strong> chaque charge apparaît sous son niveau, avec un sous-total.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Filtrer sur Élevée</strong><span class="why">Dans Filtres, ajoutez « Niveau », puis ne gardez que Élevée. <strong class="ctrl">Contrôle :</strong> seules les charges Élevée restent, avec 4 600,00 € au total.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Retirer le filtre</strong><span class="why">Retirez le filtre. <strong class="ctrl">Contrôle :</strong> toutes les charges réapparaissent, avec un total de 5 400,00 €.</span></span></label></li>
+  </ul>
+
+  <h2>4. Actualiser le tableau</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Modifier une valeur dans la source</strong><span class="why">Revenez à la feuille d'origine (le tableau des charges), et remplacez 1 600 par 1 800 dans le montant du loyer. Ne gardez pas cette modification.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Actualiser le tableau croisé</strong><span class="why">Revenez au tableau croisé et cliquez sur Actualiser (en haut du panneau). <strong class="ctrl">Contrôle :</strong> le total Élevée passe à 4 800,00 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Rétablir la valeur d'origine</strong><span class="why">Remettez 1 600 dans la source, puis actualisez de nouveau. <strong class="ctrl">Contrôle :</strong> le total Élevée revient à 4 600,00 €.</span></span></label></li>
+  </ul>
+
+  <h2>5. Exercice : dépenses par catégorie et par mois</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Recopier les données de départ</strong><span class="why">Dans une nouvelle feuille, recopiez le tableau ci-dessous à partir de A1 (une ligne par dépense, sans total).</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Créer un tableau croisé</strong><span class="why">1. Cliquez sur une cellule du tableau (A1), puis Insertion &gt; Tableau croisé dynamique. Choisissez Nouvelle feuille, puis Créer. 2. Dans le panneau à droite, cliquez sur Ajouter à côté de Lignes et choisissez Catégorie. 3. Cliquez sur Ajouter à côté de Colonnes et choisissez Mois. 4. Cliquez sur Ajouter à côté de Valeurs et choisissez Montant, avec le calcul Somme. <strong class="ctrl">Contrôle :</strong> Alimentation en novembre = 60 €, en décembre = 50 €, et Total général = 350 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Ajouter le nombre de dépenses</strong><span class="why">Le champ Montant doit apparaître deux fois dans Valeurs : une fois en Somme (déjà fait), et une seconde fois en Nombre. 1. Dans le panneau, cliquez sur Ajouter à côté de Valeurs, et choisissez encore Montant. 2. Dans ce second « Montant », cliquez sur la liste déroulante du calcul (qui affiche SUM) et choisissez COUNTA. Le tableau compte alors le nombre de dépenses. <strong class="ctrl">Contrôle :</strong> Alimentation = 3 dépenses, Santé = 1.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Filtrer sur novembre</strong><span class="why">Ne gardez que le mois de novembre. <strong class="ctrl">Contrôle :</strong> le total général est de 150 € (60 + 35 + 40 + 15).</span></span></label></li>
+  </ul>
+
+  <table>
+    <tr><th>Catégorie</th><th>Montant</th><th>Mois</th></tr>
+    <tr><td>Alimentation</td><td>45</td><td>Octobre</td></tr>
+    <tr><td>Transport</td><td>30</td><td>Octobre</td></tr>
+    <tr><td>Loisirs</td><td>25</td><td>Octobre</td></tr>
+    <tr><td>Alimentation</td><td>60</td><td>Novembre</td></tr>
+    <tr><td>Transport</td><td>35</td><td>Novembre</td></tr>
+    <tr><td>Loisirs</td><td>40</td><td>Novembre</td></tr>
+    <tr><td>Alimentation</td><td>50</td><td>Décembre</td></tr>
+    <tr><td>Transport</td><td>30</td><td>Décembre</td></tr>
+    <tr><td>Loisirs</td><td>20</td><td>Décembre</td></tr>
+    <tr><td>Santé</td><td>15</td><td>Novembre</td></tr>
+  </table>
+
+  <h2>6. Avant de partir</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Vérifier que le fichier est enregistré dans Mon Drive</strong><span class="why">Le message « Enregistré dans Drive » apparaît en haut de la feuille.</span></span></label></li>
+  </ul>
+  <div class="tip">Rappel : le devoir sur le relevé de notes est à rendre lundi 30/11 avant 9 h, sur Classroom.</div>
+</main>
+</body>
+</html>
