@@ -8,27 +8,26 @@
   :root { --bg: #FBFBF8; --fg: #14213D; --muted: #4A5568; --rule: #D9DEE3; --accent: #0F766E; --card: #FFFFFF; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font-family: "IBM Plex Sans", Arial, sans-serif; font-size: 16px; line-height: 1.5; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
-  main { max-width: 720px; margin: 0 auto; }
+  main { max-width: 800px; margin: 0 auto; }
   h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
   .intro { color: var(--muted); margin: 0 0 24px; }
-  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 28px 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin: 28px 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); color: #0F766E; }
+  h2:nth-of-type(even) { color: #B45309; }
   ul { list-style: none; margin: 0; padding: 0; }
   li { border-bottom: 1px solid var(--rule); }
+  li:hover { background: #F3F7F6; }
   label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 2px; cursor: pointer; }
-  input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); }
+  input[type="checkbox"] { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); }
   .step { min-width: 0; }
-  .step strong { display: block; font-weight: 600; }
+  .step strong { display: block; font-weight: 600; color: #14213D; font-size: 17px; }
   .why { display: block; color: #1F2937; font-size: 15px; margin-top: 4px; }
   .ctrl { color: #065F46; background: #D1FAE5; border-radius: 4px; padding: 0 5px; font-weight: 600; }
-  h2:nth-of-type(odd) { color: #0F766E; }
-  h2:nth-of-type(even) { color: #B45309; }
-  .step strong { color: #14213D; font-size: 17px; }
-  input[type="checkbox"] { width: 22px; height: 22px; }
-  li:hover { background: #F3F7F6; }
+  .bonus { color: #7C2D12; background: #FFEDD5; border-radius: 4px; padding: 0 5px; font-weight: 600; }
   code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.95em; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
-  table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--card); margin: 12px 0; }
-  th, td { border: 1px solid var(--rule); padding: 6px 10px; text-align: left; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; background: var(--card); margin: 12px 0; }
+  th, td { border: 1px solid var(--rule); padding: 4px 7px; text-align: left; white-space: nowrap; }
   th { background: #EEF3F2; }
+  .wrap { overflow-x: auto; }
   .tip { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 12px 0 4px; color: var(--muted); font-size: 15px; }
   @media print { body { padding: 0; } h2 { break-after: avoid; } li { break-inside: avoid; } }
 </style>
@@ -36,59 +35,92 @@
 <body>
 <main>
   <h1>To-do Google Sheets : tableaux croisés dynamiques</h1>
-  <p class="intro">Séance du lundi 30/11. Faites chaque étape dans l'ordre et cochez-la quand elle fonctionne.</p>
+  <p class="intro">Séance du lundi 30/11. Faites chaque étape dans l'ordre et cochez-la quand elle fonctionne. La première partie suit la démonstration, la seconde est l'exercice.</p>
 
-  <h2>1. Vérifier la source</h2>
+  <h2>1. Démonstration : vérifier la source</h2>
   <ul>
     <li><label><input type="checkbox"><span class="step"><strong>Contrôler le tableau des charges</strong><span class="why">Sélectionnez B2:D8 (Charge, Montant mensuel, Niveau) : chaque colonne a un titre, il n'y a pas de ligne vide ni de total dans les données. La colonne du coût annuel n'a pas de titre : ne la prenez pas dans la sélection.</span></span></label></li>
   </ul>
 
-  <h2>2. Créer le tableau croisé</h2>
+  <h2>2. Démonstration : créer le tableau croisé</h2>
   <ul>
-    <li><label><input type="checkbox"><span class="step"><strong>Insérer le tableau croisé dynamique</strong><span class="why">Sélectionnez B2:D8, puis Insertion &gt; Tableau croisé dynamique. Choisissez Nouvelle feuille, puis Créer. <strong class="ctrl">Contrôle :</strong> un nouvel onglet s'ouvre avec un panneau « Éditeur de tableau croisé dynamique » à droite.</span></span></label></li>
-    <li><label><input type="checkbox"><span class="step"><strong>Mettre le niveau en lignes</strong><span class="why">Dans le panneau, ajoutez « Niveau » à Lignes. <strong class="ctrl">Contrôle :</strong> Élevée et Normale apparaissent dans le tableau.</span></span></label></li>
-    <li><label><input type="checkbox"><span class="step"><strong>Ajouter le montant en valeurs</strong><span class="why">Ajoutez « Montant mensuel » à Valeurs, avec le calcul Somme. <strong class="ctrl">Contrôle :</strong> Élevée 4 600,00 €, Normale 800,00 €, Total général 5 400,00 €.</span></span></label></li>
-    <li><label><input type="checkbox"><span class="step"><strong>Changer le calcul en moyenne</strong><span class="why">Dans Valeurs, cliquez sur « Montant mensuel » puis choisissez Moyenne (ou modifiez le calcul dans le menu de la valeur). <strong class="ctrl">Contrôle :</strong> Élevée 2 300,00 €, Normale 200,00 €.</span></span></label></li>
-    <li><label><input type="checkbox"><span class="step"><strong>Revenir sur la somme</strong><span class="why">Remettez le calcul sur Somme. <strong class="ctrl">Contrôle :</strong> le total général est de nouveau 5 400,00 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Insérer le tableau croisé dynamique</strong><span class="why">Sélectionnez B2:D8, puis Insertion &gt; Tableau croisé dynamique. Choisissez Nouvelle feuille, puis Créer. <strong class="ctrl">Résultat attendu :</strong> un nouvel onglet s'ouvre avec un panneau « Éditeur de tableau croisé dynamique » à droite.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Mettre le niveau en lignes</strong><span class="why">Dans le panneau, ajoutez « Niveau » à Lignes. <strong class="ctrl">Résultat attendu :</strong> Élevée et Normale apparaissent dans le tableau.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Ajouter le montant en valeurs</strong><span class="why">Ajoutez « Montant mensuel » à Valeurs, avec le calcul Somme. <strong class="ctrl">Résultat attendu :</strong> Élevée 4 600,00 €, Normale 800,00 €, Total général 5 400,00 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Changer le calcul en moyenne</strong><span class="why">Dans Valeurs, cliquez sur « Montant mensuel » puis choisissez Moyenne. <strong class="ctrl">Résultat attendu :</strong> Élevée 2 300,00 €, Normale 200,00 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Revenir sur la somme</strong><span class="why">Remettez le calcul sur Somme. <strong class="ctrl">Résultat attendu :</strong> le total général est de nouveau 5 400,00 €.</span></span></label></li>
   </ul>
 
-  <h2>3. Lignes, colonnes et filtre</h2>
+  <h2>3. Démonstration : lignes, colonnes et filtre</h2>
   <ul>
-    <li><label><input type="checkbox"><span class="step"><strong>Ajouter les charges en lignes</strong><span class="why">Dans Lignes, ajoutez « Charge » sous « Niveau ». <strong class="ctrl">Contrôle :</strong> chaque charge apparaît sous son niveau, avec un sous-total.</span></span></label></li>
-    <li><label><input type="checkbox"><span class="step"><strong>Filtrer sur Élevée</strong><span class="why">Dans Filtres, ajoutez « Niveau », puis ne gardez que Élevée. <strong class="ctrl">Contrôle :</strong> seules les charges Élevée restent, avec 4 600,00 € au total.</span></span></label></li>
-    <li><label><input type="checkbox"><span class="step"><strong>Retirer le filtre</strong><span class="why">Retirez le filtre. <strong class="ctrl">Contrôle :</strong> toutes les charges réapparaissent, avec un total de 5 400,00 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Ajouter les charges en lignes</strong><span class="why">Dans Lignes, ajoutez « Charge » sous « Niveau ». <strong class="ctrl">Résultat attendu :</strong> chaque charge apparaît sous son niveau, avec un sous-total.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Filtrer sur Élevée</strong><span class="why">Dans Filtres, ajoutez « Niveau », puis ne gardez que Élevée. <strong class="ctrl">Résultat attendu :</strong> seules les charges Élevée restent, avec 4 600,00 € au total.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Retirer le filtre</strong><span class="why">Retirez le filtre. <strong class="ctrl">Résultat attendu :</strong> toutes les charges réapparaissent, avec un total de 5 400,00 €.</span></span></label></li>
   </ul>
 
-  <h2>4. Actualiser le tableau</h2>
+  <h2>4. Démonstration : actualiser le tableau</h2>
   <ul>
     <li><label><input type="checkbox"><span class="step"><strong>Modifier une valeur dans la source</strong><span class="why">Revenez à la feuille d'origine (le tableau des charges), et remplacez 1 600 par 1 800 dans le montant du loyer. Ne gardez pas cette modification.</span></span></label></li>
-    <li><label><input type="checkbox"><span class="step"><strong>Actualiser le tableau croisé</strong><span class="why">Revenez au tableau croisé et cliquez sur Actualiser (en haut du panneau). <strong class="ctrl">Contrôle :</strong> le total Élevée passe à 4 800,00 €.</span></span></label></li>
-    <li><label><input type="checkbox"><span class="step"><strong>Rétablir la valeur d'origine</strong><span class="why">Remettez 1 600 dans la source, puis actualisez de nouveau. <strong class="ctrl">Contrôle :</strong> le total Élevée revient à 4 600,00 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Actualiser le tableau croisé</strong><span class="why">Revenez au tableau croisé et cliquez sur Actualiser (en haut du panneau). <strong class="ctrl">Résultat attendu :</strong> le total Élevée passe à 4 800,00 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Rétablir la valeur d'origine</strong><span class="why">Remettez 1 600 dans la source, puis actualisez de nouveau. <strong class="ctrl">Résultat attendu :</strong> le total Élevée revient à 4 600,00 €.</span></span></label></li>
   </ul>
 
-  <h2>5. Exercice : dépenses par catégorie et par mois</h2>
-  <ul>
-    <li><label><input type="checkbox"><span class="step"><strong>Recopier les données de départ</strong><span class="why">Dans une nouvelle feuille, recopiez le tableau ci-dessous à partir de A1 (une ligne par dépense, sans total).</span></span></label></li>
-    <li><label><input type="checkbox"><span class="step"><strong>Créer un tableau croisé</strong><span class="why">1. Cliquez sur une cellule du tableau (A1), puis Insertion &gt; Tableau croisé dynamique. Choisissez Nouvelle feuille, puis Créer. 2. Dans le panneau à droite, cliquez sur Ajouter à côté de Lignes et choisissez Catégorie. 3. Cliquez sur Ajouter à côté de Colonnes et choisissez Mois. 4. Cliquez sur Ajouter à côté de Valeurs et choisissez Montant, avec le calcul Somme. <strong class="ctrl">Contrôle :</strong> Alimentation en novembre = 60 €, en décembre = 50 €, et Total général = 350 €.</span></span></label></li>
-    <li><label><input type="checkbox"><span class="step"><strong>Ajouter le nombre de dépenses</strong><span class="why">Le champ Montant doit apparaître deux fois dans Valeurs : une fois en Somme (déjà fait), et une seconde fois en Nombre. 1. Dans le panneau, cliquez sur Ajouter à côté de Valeurs, et choisissez encore Montant. 2. Dans ce second « Montant », cliquez sur la liste déroulante du calcul (qui affiche SUM) et choisissez COUNTA. Le tableau compte alors le nombre de dépenses. <strong class="ctrl">Contrôle :</strong> Alimentation = 3 dépenses, Santé = 1.</span></span></label></li>
-    <li><label><input type="checkbox"><span class="step"><strong>Filtrer sur novembre</strong><span class="why">Ne gardez que le mois de novembre. <strong class="ctrl">Contrôle :</strong> le total général est de 150 € (60 + 35 + 40 + 15).</span></span></label></li>
-  </ul>
+  <h2>5. Exercice : tableau de ventes</h2>
+  <div class="tip"><strong>Prix unitaire :</strong> Café 5 €, Thé 3 €, Gâteau 10 €, Sandwich 6 €. Montant = Quantité × Prix. Recopiez le tableau dans une nouvelle feuille à partir de A1, sans ligne de total.</div>
 
+  <div class="wrap">
   <table>
-    <tr><th>Catégorie</th><th>Montant</th><th>Mois</th></tr>
-    <tr><td>Alimentation</td><td>45</td><td>Octobre</td></tr>
-    <tr><td>Transport</td><td>30</td><td>Octobre</td></tr>
-    <tr><td>Loisirs</td><td>25</td><td>Octobre</td></tr>
-    <tr><td>Alimentation</td><td>60</td><td>Novembre</td></tr>
-    <tr><td>Transport</td><td>35</td><td>Novembre</td></tr>
-    <tr><td>Loisirs</td><td>40</td><td>Novembre</td></tr>
-    <tr><td>Alimentation</td><td>50</td><td>Décembre</td></tr>
-    <tr><td>Transport</td><td>30</td><td>Décembre</td></tr>
-    <tr><td>Loisirs</td><td>20</td><td>Décembre</td></tr>
-    <tr><td>Santé</td><td>15</td><td>Novembre</td></tr>
+    <tr><th>Mois</th><th>Région</th><th>Vendeur</th><th>Produit</th><th>Catégorie</th><th>Quantité</th><th>Prix</th><th>Montant</th></tr>
+    <tr><td>Octobre</td><td>Nord</td><td>Lina</td><td>Café</td><td>Boissons</td><td>5</td><td>5</td><td>25</td></tr>
+    <tr><td>Octobre</td><td>Nord</td><td>Lina</td><td>Thé</td><td>Boissons</td><td>5</td><td>3</td><td>15</td></tr>
+    <tr><td>Octobre</td><td>Nord</td><td>Marc</td><td>Gâteau</td><td>Pâtisserie</td><td>2</td><td>10</td><td>20</td></tr>
+    <tr><td>Octobre</td><td>Sud</td><td>Marc</td><td>Café</td><td>Boissons</td><td>4</td><td>5</td><td>20</td></tr>
+    <tr><td>Octobre</td><td>Sud</td><td>Sara</td><td>Sandwich</td><td>Restauration</td><td>3</td><td>6</td><td>18</td></tr>
+    <tr><td>Octobre</td><td>Sud</td><td>Sara</td><td>Thé</td><td>Boissons</td><td>4</td><td>3</td><td>12</td></tr>
+    <tr><td>Novembre</td><td>Nord</td><td>Marc</td><td>Gâteau</td><td>Pâtisserie</td><td>3</td><td>10</td><td>30</td></tr>
+    <tr><td>Novembre</td><td>Nord</td><td>Lina</td><td>Café</td><td>Boissons</td><td>6</td><td>5</td><td>30</td></tr>
+    <tr><td>Novembre</td><td>Nord</td><td>Lina</td><td>Sandwich</td><td>Restauration</td><td>2</td><td>6</td><td>12</td></tr>
+    <tr><td>Novembre</td><td>Sud</td><td>Sara</td><td>Thé</td><td>Boissons</td><td>7</td><td>3</td><td>21</td></tr>
+    <tr><td>Novembre</td><td>Sud</td><td>Sara</td><td>Sandwich</td><td>Restauration</td><td>3</td><td>6</td><td>18</td></tr>
+    <tr><td>Novembre</td><td>Sud</td><td>Marc</td><td>Café</td><td>Boissons</td><td>3</td><td>5</td><td>15</td></tr>
+    <tr><td>Novembre</td><td>Sud</td><td>Marc</td><td>Gâteau</td><td>Pâtisserie</td><td>1</td><td>10</td><td>10</td></tr>
+    <tr><td>Décembre</td><td>Nord</td><td>Lina</td><td>Sandwich</td><td>Restauration</td><td>5</td><td>6</td><td>30</td></tr>
+    <tr><td>Décembre</td><td>Nord</td><td>Marc</td><td>Gâteau</td><td>Pâtisserie</td><td>4</td><td>10</td><td>40</td></tr>
+    <tr><td>Décembre</td><td>Nord</td><td>Marc</td><td>Café</td><td>Boissons</td><td>2</td><td>5</td><td>10</td></tr>
+    <tr><td>Décembre</td><td>Sud</td><td>Sara</td><td>Café</td><td>Boissons</td><td>7</td><td>5</td><td>35</td></tr>
+    <tr><td>Décembre</td><td>Sud</td><td>Sara</td><td>Thé</td><td>Boissons</td><td>4</td><td>3</td><td>12</td></tr>
+    <tr><td>Décembre</td><td>Sud</td><td>Sara</td><td>Sandwich</td><td>Restauration</td><td>6</td><td>6</td><td>36</td></tr>
+    <tr><td>Décembre</td><td>Sud</td><td>Lina</td><td>Gâteau</td><td>Pâtisserie</td><td>2</td><td>10</td><td>20</td></tr>
+    <tr><td>Décembre</td><td>Nord</td><td>Lina</td><td>Thé</td><td>Boissons</td><td>2</td><td>3</td><td>6</td></tr>
+    <tr><td>Décembre</td><td>Sud</td><td>Marc</td><td>Sandwich</td><td>Restauration</td><td>1</td><td>6</td><td>6</td></tr>
+    <tr><td>Octobre</td><td>Nord</td><td>Marc</td><td>Sandwich</td><td>Restauration</td><td>4</td><td>6</td><td>24</td></tr>
+    <tr><td>Novembre</td><td>Nord</td><td>Marc</td><td>Thé</td><td>Boissons</td><td>5</td><td>3</td><td>15</td></tr>
   </table>
+  </div>
 
-  <h2>6. Avant de partir</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Créer le tableau croisé</strong><span class="why">Cliquez sur A1, puis Insertion &gt; Tableau croisé dynamique. Choisissez Nouvelle feuille, puis Créer.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Produit en lignes, Mois en colonnes, Montant en valeurs (Somme)</strong><span class="why">Dans le panneau : Lignes &gt; Produit, Colonnes &gt; Mois, Valeurs &gt; Montant. <strong class="ctrl">Résultat attendu :</strong> Café en octobre = 45, Sandwich en décembre = 72, total général = 480, total de décembre = 195.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Région en lignes, Catégorie en colonnes</strong><span class="why">Remplacez Produit par Région en lignes, et Mois par Catégorie en colonnes. <strong class="ctrl">Résultat attendu :</strong> Nord / Boissons = 101, Sud / Restauration = 78, Nord total = 257, Sud total = 223.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Ajouter le vendeur sous la région</strong><span class="why">Dans Lignes, ajoutez Vendeur sous Région : deux niveaux de regroupement. <strong class="ctrl">Résultat attendu :</strong> Nord / Lina = 118, Nord / Marc = 139, Sud / Sara = 152, Sud / Marc = 51.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Afficher les valeurs en pourcentage du total</strong><span class="why">Cliquez sur la valeur Montant, puis Afficher les valeurs en tant que &gt; % du total général, avec Produit en lignes et Mois en colonnes. <strong class="ctrl">Résultat attendu :</strong> Sandwich = 30 %, Gâteau = 25 %, Café = 28,13 %, Thé = 16,88 %.</span></span></label></li>
+  </ul>
+
+  <h2>6. Pour aller plus loin (facultatif)</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Ajouter le nombre de ventes et la quantité totale</strong><span class="why">Ajoutez Montant une seconde fois avec le calcul COUNTA, puis Quantité avec le calcul Somme. Remettez ensuite l'affichage Montant en valeur normale. <strong class="ctrl">Résultat attendu :</strong> Café = 6 ventes, Sandwich = 7 ventes, Quantité totale = 90.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Trier les produits par montant décroissant</strong><span class="why">Dans Lignes, cliquez sur Produit, puis Trier par Montant, ordre Décroissant. <strong class="ctrl">Résultat attendu :</strong> le premier produit est Sandwich (144 €), le dernier est Thé (81 €).</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Filtrer sur un vendeur</strong><span class="why">Dans Filtres, ajoutez Vendeur, puis ne gardez que Sara. <strong class="ctrl">Résultat attendu :</strong> total général = 152. Retirez le filtre ensuite.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Trouver le meilleur vendeur de décembre</strong><span class="why">Mettez Vendeur en lignes, Mois en colonnes, et filtrez sur Décembre. <strong class="ctrl">Résultat attendu :</strong> Sara = 83 €, Lina = 56 €, Marc = 56 €, total = 195 €. Retirez le filtre ensuite.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Créer un histogramme des montants par produit</strong><span class="why">Sélectionnez le tableau croisé des produits (sans les totaux), puis Insertion &gt; Graphique. Ajoutez un titre et les libellés de données, puis personnalisez les couleurs dans Modifier le graphique &gt; Personnaliser.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Modifier la source puis actualiser</strong><span class="why">Dans la feuille de données, remplacez 35 (Café, Décembre, Sara) par 45 dans la colonne Montant, puis actualisez le tableau croisé. <strong class="ctrl">Résultat attendu :</strong> total général = 490, Café total = 145, Café en décembre = 55. Remettez 35, puis actualisez à nouveau.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Coller le total général en valeur</strong><span class="why">Copiez la cellule du total général (480), puis collez-la en valeur dans une cellule à part avec Ctrl+Maj+V. <strong class="ctrl">Résultat attendu :</strong> la barre de formule affiche 480, sans signe =.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Imprimer le tableau croisé et le graphique sur une page</strong><span class="why">Sélectionnez la zone par un seul glissement de souris, puis Ctrl+P : Cellules sélectionnées, Ajuster à la page. Téléchargez en PDF.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong class="bonus">Question d'analyse</strong><span class="why">Écrivez en cellule à part une phrase qui répond à : « Quel vendeur et quel produit ont généré le plus de chiffre d'affaires en décembre ? ». <strong class="ctrl">Résultat attendu :</strong> le vendeur est Sara (83 €), et le produit est le Sandwich (72 €, devant le Café à 45 €).</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong class="bonus">Comparer deux mois</strong><span class="why">Ajoutez une colonne Variation avec une formule qui compare le total de novembre et celui d'octobre, par produit. <strong class="ctrl">Résultat attendu :</strong> Sandwich passe de 42 € à 30 €.</span></span></label></li>
+  </ul>
+
+  <h2>7. Avant de partir</h2>
   <ul>
     <li><label><input type="checkbox"><span class="step"><strong>Vérifier que le fichier est enregistré dans Mon Drive</strong><span class="why">Le message « Enregistré dans Drive » apparaît en haut de la feuille.</span></span></label></li>
   </ul>
