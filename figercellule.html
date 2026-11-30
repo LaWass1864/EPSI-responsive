@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-exercice : figer une cellule</title>
+<style>
+  :root { --bg: #FBFBF8; --fg: #14213D; --muted: #4A5568; --rule: #D9DEE3; --accent: #0F766E; --card: #FFFFFF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "IBM Plex Sans", Arial, sans-serif; font-size: 16px; line-height: 1.5; padding: 24px 16px 48px; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  .intro { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 28px 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-bottom: 1px solid var(--rule); }
+  label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 2px; cursor: pointer; }
+  input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); }
+  .step { min-width: 0; }
+  .step strong { display: block; font-weight: 600; }
+  .why { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.95em; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; background: var(--card); margin: 12px 0; }
+  th, td { border: 1px solid var(--rule); padding: 6px 10px; text-align: left; }
+  th { background: #EEF3F2; }
+  .tip { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 12px 0 4px; color: var(--muted); font-size: 15px; }
+  .piege { background: #FFF7E6; border: 2px solid #B45309; border-radius: 10px; padding: 12px 14px; margin: 12px 0 4px; font-size: 15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mini-exercice : figer une cellule</h1>
+  <p class="intro">Dans une nouvelle feuille de calcul, nommée mini-exo-figer. Vous allez voir ce qui se passe sans $, puis corriger avec $.</p>
+
+  <h2>1. Saisir le tableau</h2>
+  <table>
+    <tr><th></th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+    <tr><th>2</th><td>Produit</td><td>Prix HT</td><td>Prix TTC</td><td>Taux TVA</td></tr>
+    <tr><th>3</th><td>Stylo</td><td>10</td><td></td><td>0,2</td></tr>
+    <tr><th>4</th><td>Cahier</td><td>4</td><td></td><td></td></tr>
+    <tr><th>5</th><td>Classeur</td><td>6</td><td></td><td></td></tr>
+    <tr><th>6</th><td>Ramette</td><td>5</td><td></td><td></td></tr>
+  </table>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Saisir les données de B2 à E6</strong><span class="why">Le taux de TVA (20 %) est saisi une seule fois, en E3. Tous les prix vont utiliser cette même cellule.</span></span></label></li>
+  </ul>
+
+  <h2>2. Tester sans $</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Calculer le prix TTC du stylo en D3</strong><span class="why">Tapez <code>=C3*(1+E3)</code>. <strong>Résultat attendu :</strong> 12.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Recopier D3 vers D4, D5 et D6</strong><span class="why">Cliquez sur D3, faites Ctrl+C, sélectionnez D4:D6 et faites Ctrl+V. Regardez D4 : vous devriez voir 4, et non 4,8. Cliquez sur D4 et lisez la formule dans la barre : elle est devenue <code>=C4*(1+E4)</code>. E4 est vide, donc le taux est 0 : la cellule E3 a « bougé ».</span></span></label></li>
+  </ul>
+  <div class="piege"><strong>Le piège :</strong> sans $, la référence à E3 glisse vers E4, puis E5, puis E6, et ces cellules sont vides. Le taux n'est plus appliqué.</div>
+
+  <h2>3. Corriger avec $</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Réécrire la formule de D3 avec le taux figé</strong><span class="why">Tapez <code>=C3*(1+$E$3)</code>. Le $ devant E et devant 3 bloque la cellule E3. <strong>Résultat attendu :</strong> 12.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Recopier la nouvelle formule vers D4:D6</strong><span class="why">Résultats attendus : D4 = 4,8 ; D5 = 7,2 ; D6 = 6.</span></span></label></li>
+  </ul>
+
+  <h2>4. Figer la ligne d'en-tête</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Figer la ligne 2</strong><span class="why">Affichage &gt; Figer &gt; Jusqu'à la ligne 2. Une ligne grise apparaît sous la ligne 2. Sur une longue liste, l'en-tête resterait visible en haut quand on défile.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Annuler le figeage</strong><span class="why">Affichage &gt; Figer &gt; Aucune ligne.</span></span></label></li>
+  </ul>
+
+  <div class="tip">À retenir : Affichage &gt; Figer garde des lignes ou des colonnes visibles à l'écran. Le signe $ garde une cellule fixe dans une formule quand on la recopie.</div>
+</main>
+</body>
+</html>
