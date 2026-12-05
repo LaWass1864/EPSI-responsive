@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision Google Sheets : avant l'évaluation du 14/12</title>
+<style>
+  :root { --bg: #FBFBF8; --fg: #14213D; --muted: #4A5568; --rule: #D9DEE3; --accent: #0F766E; --card: #FFFFFF; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font-family: "IBM Plex Sans", Arial, sans-serif; font-size: 16px; line-height: 1.5; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  .intro { color: var(--muted); margin: 0 0 24px; }
+  h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 28px 0 8px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { border-bottom: 1px solid var(--rule); }
+  label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 2px; cursor: pointer; }
+  input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); }
+  .step { min-width: 0; }
+  .step strong { display: block; font-weight: 600; }
+  .why { display: block; color: var(--muted); font-size: 15px; margin-top: 2px; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.95em; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+  .tip { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin: 12px 0 4px; color: var(--muted); font-size: 15px; }
+  .encadre { background: #FFF7E6; border: 2px solid #B45309; border-radius: 10px; padding: 14px 16px; margin: 16px 0 8px; color: #1F2937; font-size: 15px; }
+  .encadre strong.titre { display: block; color: #7C2D12; font-size: 17px; margin-bottom: 6px; }
+  .encadre ul.points { margin: 6px 0 0; padding-left: 20px; list-style: disc; }
+  .encadre ul.points li { border: 0; padding: 2px 0; }
+  .encadre .memo { margin-top: 8px; font-weight: 600; color: #7C2D12; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; background: var(--card); margin: 8px 0 12px; }
+  th, td { border: 1px solid var(--rule); padding: 4px 8px; text-align: left; }
+  th { background: #EEF3F2; }
+  @media print { body { padding: 0; } h2 { break-after: avoid; } li { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Révision Google Sheets : avant l'évaluation du 14/12</h1>
+  <p class="intro">Séance du lundi 7/12. Revoyez chaque notion, faites l'exercice, puis cochez. Les points de contrôle indiquent le résultat attendu.</p>
+
+  <h2>1. Formules de base</h2>
+  <p class="intro">Saisissez d'abord ces valeurs dans une nouvelle feuille, en B2:B6 (en-tête « Montant » en B1).</p>
+  <table>
+    <tr><th>Cellule</th><th>Montant</th></tr>
+    <tr><td>B2</td><td>120</td></tr>
+    <tr><td>B3</td><td>80</td></tr>
+    <tr><td>B4</td><td>250</td></tr>
+    <tr><td>B5</td><td>40</td></tr>
+    <tr><td>B6</td><td>150</td></tr>
+  </table>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Écrire une somme, une moyenne, un maximum et un minimum</strong><span class="why">Dans les cellules F2 à F5 (libellés Somme, Moyenne, Maximum et Minimum en E2 à E5) : <code>=SOMME(B2:B6)</code> (640), <code>=MOYENNE(B2:B6)</code> (128), <code>=MAX(B2:B6)</code> (250), <code>=MIN(B2:B6)</code> (40). Les calculs restent à droite du tableau, jamais dessous.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Comparer deux cellules avec le point-virgule, puis une plage avec les deux-points</strong><span class="why">Le point-virgule sépare deux cellules : <code>=MAX(B2;B3)</code> compare seulement B2 (120) et B3 (80), résultat 120. Les deux-points désignent une plage de cellules : <code>=MAX(B2:B6)</code> compare les cinq valeurs, résultat 250. Contrôle : MAX(B2;B3) affiche 120, MAX(B2:B6) affiche 250. Avec des virgules à la place du point-virgule, la formule ne fonctionne pas.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Écrire une condition avec SI</strong><span class="why">Tapez <code>=SI(B2&gt;100;"Élevée";"Normale")</code>. Contrôle : le texte est entre guillemets.</span></span></label></li>
+  </ul>
+
+  <h2>2. Références et recopie</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Comprendre le $ avec un calcul de pourcentage</strong><span class="why">Le total de l'étape 1 est déjà en F2 (640). Puis, en D2 (colonne D, pour ne pas toucher à une colonne Niveau en C), tapez <code>=B2/$F$2</code> et formatez en pourcentage : résultat 18,75 %. Recopiez D2 vers le bas, jusqu'en D6. Pourquoi ça marche : en descendant, B2 devient B3, B4, etc. (la référence relative suit la ligne), mais $F$2 reste fixe, donc le total ne change jamais. Contrôle : D3 affiche 12,5 % (80 ÷ 640) et la formule de D6 est <code>=B6/$F$2</code>.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Figer la plage d'une RECHERCHEV</strong><span class="why">Dans une cellule libre, par exemple I2, tapez <code>B4</code>. En I3, tapez <code>=RECHERCHEV(I2;$A$2:$B$6;2;FAUX)</code>. Contrôle : 250 (le montant de B4). Si la cellule affiche #N/A, vérifiez que I2 contient bien un nom de la colonne A. Recopiez la formule en I4 : la plage $A$2:$B$6 reste identique, seule la recherche change.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Figer une ligne de titre</strong><span class="why">Affichage &gt; Figer &gt; Jusqu'à la ligne 1. Une ligne grise apparaît sous le titre. Contrôle : l'en-tête reste visible quand on défile. Pour annuler : Affichage &gt; Figer &gt; Aucune ligne.</span></span></label></li>
+  </ul>
+  <div class="encadre">
+    <strong class="titre">À retenir : « figer » a deux sens dans Google Sheets</strong>
+    <ul class="points">
+      <li><strong>Figer des lignes ou des colonnes à l'écran</strong> : Affichage &gt; Figer. Elles restent visibles quand on fait défiler la feuille.</li>
+      <li><strong>Figer une cellule dans une formule</strong> : on ajoute $ devant la lettre et devant le chiffre, par exemple <code>$F$3</code>. Quand on recopie la formule, la cellule ne bouge pas.</li>
+    </ul>
+    <div class="memo">Mémo : sans $, la formule suit la cellule quand on la recopie ; avec $, elle reste fixe.</div>
+  </div>
+
+  <h2>3. Recherche</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Retrouver un montant avec RECHERCHEV</strong><span class="why">Avec le tableau de l'étape 1 : en I2, tapez <code>B6</code> ; en I3, <code>=RECHERCHEV(I2;$A$2:$B$6;2;FAUX)</code>. La recherche se fait dans la colonne A (les noms), et le résultat vient de la colonne B (les montants). Contrôle : 150. Si vous tapez un nom absent (par exemple B9), la cellule affiche #N/A.</span></span></label></li></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Expliquer le rôle de FAUX</strong><span class="why">FAUX impose une correspondance exacte. Sans cet argument, la recherche peut renvoyer une valeur proche : à éviter pour un tarif ou un montant.</span></span></label></li>
+  </ul>
+
+  <h2>4. Mise en forme</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Format monétaire et pourcentage</strong><span class="why">Icône € pour les montants. Pour un pourcentage, icône % puis réduisez les décimales (.0←). Contrôle : 0,1 affiche 10 %.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Mise en forme conditionnelle</strong><span class="why">Format &gt; Règles de mise en forme conditionnelle. Sélectionnez la plage avant de créer la règle. Contrôle : la règle ne couvre que la plage voulue, pas les lignes de totaux.</span></span></label></li>
+  </ul>
+
+  <h2>5. Tri, filtre et collage spécial</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Trier un tableau</strong><span class="why">Sélectionnez uniquement A1:D6 (les données avec leurs en-têtes). Les calculs sont en colonnes E et F, hors de la sélection, sinon les références changent et donnent #REF!. Puis Données &gt; Trier la plage. Contrôle : les lignes restent entières, et les formules de calcul gardent leurs résultats. Si le résultat est faux, faites Ctrl+Z tout de suite.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Filtrer un tableau</strong><span class="why">Données &gt; Créer un filtre, puis le filtre de la colonne Niveau. Contrôle : toutes les lignes réapparaissent quand on retire le filtre.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Coller seulement la valeur</strong><span class="why">Copiez un total, puis Ctrl+Maj+V sur une cellule vide. Contrôle : la barre de formule affiche le chiffre, sans signe =.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Ne pas confondre collage normal et collage de valeur</strong><span class="why">Un Ctrl+V simple recopie la formule et la décale. C'est le piège le plus fréquent : à bien connaître.</span></span></label></li>
+  </ul>
+
+  <h2>6. Graphiques et impression</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Créer un histogramme et un graphique en secteurs</strong><span class="why">Sélectionnez les noms et les montants (sans les totaux), puis Insertion &gt; Graphique. Contrôle : le titre et les libellés de données sont visibles.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Imprimer une zone sur une page</strong><span class="why">Sélectionnez par glissement le tableau et le graphique, puis Ctrl+P : Cellules sélectionnées, Ajuster à la page. Contrôle : l'aperçu tient sur une page.</span></span></label></li>
+  </ul>
+
+  <h2>7. Fonctions conditionnelles et dates</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Additionner selon une condition avec SOMME.SI</strong><span class="why">Sur le tableau des charges (Niveau en D, montants en C) : <code>=SOMME.SI(D3:D8;"Élevée";C3:C8)</code>. Contrôle : 4 600 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Compter avec NB.SI</strong><span class="why"><strong>Objectif :</strong> savoir combien de lignes répondent à une condition, sans les compter à la main. NB.SI renvoie un nombre, pas un montant. Tapez <code>=NB.SI(D3:D8;"Élevée")</code>. Contrôle : 2 charges, affichées « 2 » et non « 2,00 € ». Si la cellule reprend le format monétaire de la colonne au-dessus, sélectionnez-la puis Format &gt; Nombre &gt; Automatique.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Calculer une moyenne conditionnelle avec MOYENNE.SI</strong><span class="why"><code>=MOYENNE.SI(D3:D8;"Normale";C3:C8)</code>. Contrôle : 200 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Afficher la date du jour avec AUJOURDHUI</strong><span class="why"><strong>Objectif :</strong> afficher une date qui se met à jour toute seule, par exemple pour dater un tableau ou calculer un délai à partir d'aujourd'hui. Tapez <code>=AUJOURDHUI()</code> dans une cellule, sans apostrophe : avec l'apostrophe, la cellule affiche #ERROR!. Contrôle : la date du jour s'affiche, et change si le fichier est ouvert un autre jour.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Calculer une durée avec DATEDIF</strong><span class="why"><strong>Objectif :</strong> calculer une durée entre deux dates, par exemple l'ancienneté d'un salarié ou l'âge d'un client, sans soustraire les dates à la main. Dans une cellule à part, saisissez une date passée (par exemple 15/03/2020), puis <code>=DATEDIF(B2;AUJOURDHUI();"Y")</code> pour le nombre d'années complètes. Contrôle : un nombre entier qui augmente d'une unité par an.</span></span></label></li>
+  </ul>
+
+  <h2>8. Validation, plages nommées et protection</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Créer une liste déroulante avec la validation de données</strong><span class="why">Sélectionnez D3:D8, puis Données &gt; Validation des données. Critère : liste d'éléments « Élevée, Normale ». Contrôle : une saisie « Moyenne » est refusée.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Nommer une plage</strong><span class="why">Sélectionnez C3:C8, puis Données &gt; Plages nommées. Nommez-la « Montants ». Tapez <code>=SOMME(Montants)</code>. Contrôle : 5 400 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Protéger une plage</strong><span class="why">Sélectionnez une cellule de titre, puis Données &gt; Plages et feuilles protégées, et choisissez les personnes autorisées à la modifier. Contrôle : modifier cette cellule affiche un avertissement.</span></span></label></li>
+  </ul>
+
+  <h2>9. Exercice de révision (30 min) : budget d'une mission GTA 6</h2>
+  <p class="intro">Refaites seul, sans regarder la to-do. Saisissez le tableau suivant en B2:D9, avec les en-têtes en ligne 2.</p>
+  <table>
+    <tr><th>Poste</th><th>Montant</th><th>Niveau</th></tr>
+    <tr><td>Location hélicoptère</td><td>900</td><td>Élevée</td></tr>
+    <tr><td>Équipement tactique</td><td>450</td><td>Normale</td></tr>
+    <tr><td>Carburant</td><td>120</td><td>Normale</td></tr>
+    <tr><td>Burgers à Vice City</td><td>260</td><td>Normale</td></tr>
+    <tr><td>Licence radio</td><td>600</td><td>Élevée</td></tr>
+    <tr><td>Assurance véhicule</td><td>80</td><td>Normale</td></tr>
+    <tr><td>Skins et tenues</td><td>150</td><td>Normale</td></tr>
+  </table>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Calculer le total en C10</strong><span class="why">Tapez <code>=SOMME(C3:C9)</code>. Résultat attendu : 2 560 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Calculer la moyenne, le max et le min en C11, C12 et C13</strong><span class="why"><code>=MOYENNE(C3:C9)</code> (365,71 €), <code>=MAX(C3:C9)</code> (900 €), <code>=MIN(C3:C9)</code> (80 €).</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Calculer la part de chaque poste en E3, puis recopier jusqu'en E9</strong><span class="why"><code>=C3/C$10</code>, au format pourcentage. Résultat attendu : Location hélicoptère 35 %, Burgers à Vice City 10 %.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Utiliser SOMME.SI, NB.SI et MOYENNE.SI</strong><span class="why">Dans trois cellules libres (G3, G4, G5) : <code>=SOMME.SI(D3:D9;"Élevée";C3:C9)</code> (1 500 €), <code>=NB.SI(D3:D9;"Élevée")</code> (2), <code>=MOYENNE.SI(D3:D9;"Normale";C3:C9)</code> (212 €).</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Chercher un montant avec RECHERCHEV</strong><span class="why">En I2, tapez Licence radio ; en I3, <code>=RECHERCHEV(I2;B3:C9;2;FAUX)</code>. Résultat attendu : 600 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Créer la liste déroulante du Niveau</strong><span class="why">Sélectionnez D3:D9, puis Données &gt; Validation des données, en liste : Élevée, Normale. Contrôle : la saisie « Moyenne » est refusée.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Nommer la plage des montants</strong><span class="why">Sélectionnez C3:C9, puis Données &gt; Plages nommées : « Montants ». Tapez <code>=SOMME(Montants)</code>. Résultat attendu : 2 560 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Mettre en orange les postes « Élevée »</strong><span class="why">Format &gt; Règles de mise en forme conditionnelle, sur D3:D9 : « Le texte est exactement Élevée ». Contrôle : Location hélicoptère et Licence radio sont en orange, pas les autres.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Filtrer sur Élevée</strong><span class="why">Données &gt; Créer un filtre, puis Niveau = Élevée. Contrôle : total visible 1 500 €. Retirez le filtre ensuite.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Créer un histogramme titré</strong><span class="why">Sélectionnez B2:C9 (sans les totaux), puis Insertion &gt; Graphique. Ajoutez un titre et les libellés de données. Contrôle : 7 barres.</span></span></label></li>
+  </ul>
+  <h2>10. Pour les élèves sur Excel</h2>
+  <div class="tip">Les formules sont identiques (avec le point-virgule en français). Seuls les menus changent.</div>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Fonctions conditionnelles et dates</strong><span class="why">Refaites la section 7 à l'identique : SOMME.SI, NB.SI, MOYENNE.SI, AUJOURDHUI et DATEDIF. Contrôles : 4 600 €, 2 charges, 200 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Liste déroulante</strong><span class="why">Sélectionnez D3:D8, puis Données &gt; Validation des données. Autorisez une liste : Élevée, Normale. Contrôle : « Moyenne » est refusée.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Plage nommée</strong><span class="why">Sélectionnez C3:C8, puis Formules &gt; Définir un nom : « Montants ». Tapez <code>=SOMME(Montants)</code>. Contrôle : 5 400 €.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Protection de la feuille</strong><span class="why">Révision &gt; Protéger la feuille (ou Protéger le classeur). Contrôle : modifier une cellule protégée affiche un message.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Figer une ligne</strong><span class="why">Affichage &gt; Figer les volets &gt; Figer la ligne supérieure. Contrôle : une ligne sépare l'en-tête des données.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Coller seulement la valeur</strong><span class="why">Copiez le total, puis Accueil &gt; Coller &gt; Valeurs. Contrôle : la barre de formule affiche le chiffre, sans signe =.</span></span></label></li>
+  </ul>
+  <h2>11. Compléments (si le temps le permet)</h2>
+  <ul>
+    <li><label><input type="checkbox"><span class="step"><strong>Simuler un résultat avec un taux modifiable</strong><span class="why">En F2, tapez 0,1 (taux). En G3, tapez <code>=D3*(1+$F$2)</code>, puis recopiez vers G4:G8. Contrôle : en remplaçant F2 par 0,2, tous les résultats de la colonne G changent.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Tester une cellule vide ou un nombre</strong><span class="why"><code>=ESTVIDE(B3)</code> renvoie VRAI si B3 est vide. <code>=ESTNUM(B3)</code> renvoie VRAI si B3 contient un nombre. Contrôle : une cellule vide donne VRAI avec ESTVIDE.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Calculer une mensualité avec VPM</strong><span class="why"><code>=VPM(0,01;12;10000)</code> pour un prêt de 10 000 € sur 12 mois à 1 % par mois. Contrôle : résultat négatif, environ −888,49 €. Le signe négatif correspond à une somme payée.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Ajouter une deuxième série à un graphique</strong><span class="why">Sélectionnez deux colonnes de montants, puis Insertion &gt; Graphique. Contrôle : deux séries apparaissent dans la légende.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Insérer une image dans la feuille</strong><span class="why">Insertion &gt; Image, puis déplacez l'image à côté du tableau sans recouvrir les données. Contrôle : les données restent lisibles.</span></span></label></li>
+    <li><label><input type="checkbox"><span class="step"><strong>Découvrir le formulaire de saisie</strong><span class="why">Sheets : Google Forms alimente une feuille (les réponses arrivent dans un onglet). Excel : Formulaire de saisie, à ajouter à la barre d'outils. Ce point sert à comprendre, il n'est pas évalué.</span></span></label></li>
+  </ul>
+  <div class="tip">Les fonctions de base de données (BDSOMME) et la simulation avancée restent des exemples guidés par le formateur. Elles ne sont pas attendues pour l'évaluation.</div>
+  <div class="tip">Évaluation le lundi 14/12 : tout le contenu de Sheets vu depuis le 12/11, avec les notions du Ch3 Excel abordées en séance. Les tableaux croisés dynamiques seront vus le 30/11.</div>
+</main>
+</body>
+</html>
